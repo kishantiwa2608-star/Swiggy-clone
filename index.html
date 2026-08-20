@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy Food Delivery</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+    <div class="header-left">
+        <a href="#home" class="logo">🍴 Swiggy</a>
+        <button class="location" id="locationBtn">
+            📍 <span><small>Deliver to</small><strong id="locationText">Current Location ▾</strong></span>
+        </button>
+    </div>
+    <nav class="navbar">
+        <a href="#home"><img class="nav-icon" src="images/home.png" alt=""> Home</a>
+        <a href="#restaurants"><img class="nav-icon" src="images/restaurant.png" alt=""> Restaurants</a>
+        <a href="#offers">Offers</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-right">
+        <button class="login-btn" id="loginBtn">Login</button>
+        <button class="cart-btn" id="cartBtn"><img class="nav-icon" src="images/cart.png" alt=""> Cart <span id="cartCount">0</span></button>
+    </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="hero-small">INDIA'S FAVOURITE FOOD DELIVERY</p>
+        <h1>Discover the best food<br>near you 🍕</h1>
+        <p class="hero-description">Order delicious food from your favourite restaurants and get it delivered straight to your doorstep.</p>
+        <div class="search-container">
+            <span class="search-location">📍 Enter delivery location</span>
+            <span class="search-divider"></span>
+            <input type="text" id="searchInput" placeholder="Search for restaurant, cuisine or dish">
+            <button id="searchBtn">🔍 Search</button>
+        </div>
+        <p id="searchMessage"></p>
+        <button class="welcome-btn" type="button" onclick="alert('Welcome to Swiggy!')">✨ Surprise Me</button>
+    </div>
+</section>
+
+<section class="categories">
+    <div class="section-heading"><h2>What's on your mind?</h2></div>
+    <div class="category-container">
+        <button class="category" data-category="pizza"><span>🍕</span><p>Pizza</p></button>
+        <button class="category" data-category="burger"><span>🍔</span><p>Burger</p></button>
+        <button class="category" data-category="biryani"><span>🍛</span><p>Biryani</p></button>
+        <button class="category" data-category="noodles"><span>🍜</span><p>Noodles</p></button>
+        <button class="category" data-category="healthy"><span>🥗</span><p>Healthy</p></button>
+        <button class="category" data-category="desserts"><span>🍰</span><p>Desserts</p></button>
+        <button class="category" data-category="sandwich"><span>🥪</span><p>Sandwich</p></button>
+        <button class="category" data-category="chicken"><span>🍗</span><p>Chicken</p></button>
+    </div>
+</section>
+
+<section class="offers" id="offers">
+    <div class="section-heading"><h2>Best offers for you</h2></div>
+    <div class="offer-container">
+        <article class="offer-card"><div><span>50% OFF</span><h3>Hungry?</h3><p>Get amazing discounts on food.</p><button class="offer-btn">ORDER NOW</button></div><b>🍔</b></article>
+        <article class="offer-card"><div><span>FREE DELIVERY</span><h3>Save More</h3><p>Enjoy free delivery on selected orders.</p><button class="offer-btn">EXPLORE</button></div><b>🛵</b></article>
+        <article class="offer-card"><div><span>FLAT ₹100 OFF</span><h3>Weekend Deal</h3><p>Order your favourite food this weekend.</p><button class="offer-btn">GRAB DEAL</button></div><b>🍕</b></article>
+    </div>
+</section>
+
+<section class="restaurants" id="restaurants">
+    <div class="section-heading">
+        <div><h2>Top restaurants near you</h2><p>Discover delicious food from popular restaurants</p></div>
+    </div>
+    <div class="restaurant-container" id="restaurantContainer">
+
+        <article class="restaurant-card" data-name="Burger King" data-category="burger fast food">
+            <div class="restaurant-image"><img src="images/Burger.png" alt="Burger"><span class="discount">50% OFF</span><button class="favorite">♡</button></div>
+            <div class="restaurant-info"><h3>Burger King</h3><p class="rating">⭐ 4.4 · 30-35 mins</p><p>Burgers, Fast Food, Beverages</p><div class="restaurant-bottom"><span>₹200 for two</span><button class="add-btn" data-food="Classic Burger" data-price="199">+ Add</button></div></div>
+        </article>
+
+        <article class="restaurant-card" data-name="Pizza Paradise" data-category="pizza italian fast food">
+            <div class="restaurant-image"><img src="images/Pizza.png" alt="Pizza"><span class="discount">40% OFF</span><button class="favorite">♡</button></div>
+            <div class="restaurant-info"><h3>Pizza Paradise</h3><p class="rating">⭐ 4.5 · 25-30 mins</p><p>Pizza, Italian, Fast Food</p><div class="restaurant-bottom"><span>₹350 for two</span><button class="add-btn" data-food="Margherita Pizza" data-price="249">+ Add</button></div></div>
+        </article>
+
+        <article class="restaurant-card" data-name="Biryani House" data-category="biryani mughlai indian chicken">
+            <div class="restaurant-image"><img src="images/biryani.png" alt="Biryani"><span class="discount">30% OFF</span><button class="favorite">♡</button></div>
+            <div class="restaurant-info"><h3>Biryani House</h3><p class="rating">⭐ 4.6 · 30-40 mins</p><p>Biryani, Mughlai, North Indian</p><div class="restaurant-bottom"><span>₹400 for two</span><button class="add-btn" data-food="Chicken Biryani" data-price="299">+ Add</button></div></div>
+        </article>
+
+        <article class="restaurant-card" data-name="Chinese Wok" data-category="noodles chinese asian">
+            <div class="restaurant-image"><img src="images/Noodles.png" alt="Chinese"><span class="discount">20% OFF</span><button class="favorite">♡</button></div>
+            <div class="restaurant-info"><h3>Chinese Wok</h3><p class="rating">⭐ 4.3 · 25-30 mins</p><p>Chinese, Noodles, Asian</p><div class="restaurant-bottom"><span>₹300 for two</span><button class="add-btn" data-food="Hakka Noodles" data-price="179">+ Add</button></div></div>
+        </article>
+
+        <article class="restaurant-card" data-name="Healthy Bowl" data-category="healthy salad vegan">
+            <div class="restaurant-image"><img src="images/HealthyBowl.svg" alt="Healthy food"><span class="discount">25% OFF</span><button class="favorite">♡</button></div>
+            <div class="restaurant-info"><h3>Healthy Bowl</h3><p class="rating">⭐ 4.7 · 20-25 mins</p><p>Healthy Food, Salads, Vegan</p><div class="restaurant-bottom"><span>₹350 for two</span><button class="add-btn" data-food="Healthy Bowl" data-price="229">+ Add</button></div></div>
+        </article>
+
+        <article class="restaurant-card" data-name="Sweet Treats" data-category="desserts cake ice cream">
+            <div class="restaurant-image"><img src="images/Desert.png" alt="Dessert"><span class="discount">35% OFF</span><button class="favorite">♡</button></div>
+            <div class="restaurant-info"><h3>Sweet Treats</h3><p class="rating">⭐ 4.5 · 20-30 mins</p><p>Desserts, Cakes, Ice Cream</p><div class="restaurant-bottom"><span>₹250 for two</span><button class="add-btn" data-food="Chocolate Cake" data-price="149">+ Add</button></div></div>
+        </article>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="about-content">
+        <h2>Why order food online?</h2>
+        <p>Food delivery makes life easier for busy people, students, families and professionals. Instead of spending time shopping for ingredients and cooking, you can order your favourite meal in just a few clicks.</p>
+        <div class="about-features">
+            <div><strong>10,000+</strong><span>Restaurants</span></div>
+            <div><strong>50,000+</strong><span>Food Items</span></div>
+            <div><strong>30 min</strong><span>Average Delivery</span></div>
+            <div><strong>4.5 ⭐</strong><span>Average Rating</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="app-section">
+    <div><h2>Get the Swiggy app</h2><p>Order food faster and track your delivery in real time.</p><div class="app-buttons"><a href="#" class="app-button"> App Store</a><a href="#" class="app-button">▶ Google Play</a></div></div>
+    <div class="phone">📱</div>
+</section>
+</main>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h2>Your Cart</h2><button id="closeCart">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+        <div class="price-row"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
+        <div class="price-row"><span>Delivery Fee</span><span id="deliveryFee">₹0</span></div>
+        <hr>
+        <div class="price-row total"><span>Total</span><strong id="finalTotal">₹0</strong></div>
+        <button id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+</aside>
+
+<footer id="contact">
+    <div class="footer-container">
+        <div><div class="footer-logo">🍴 Swiggy</div><p>Order food from your favourite restaurants and get it delivered to your doorstep.</p></div>
+        <div><h3>Company</h3><a href="#about">About Us</a><a href="#">Careers</a><a href="#">Team</a></div>
+        <div><h3>Help</h3><a href="#">Support</a><a href="#">FAQs</a><a href="#">Privacy</a></div>
+        <div><h3>Contact</h3><a href="mailto:support@example.com">📧 Email</a><a href="tel:+919999999999">📞 Call Us</a></div>
+    </div>
+    <hr>
+    <div class="footer-bottom"><p>© 2026 Swiggy Food Delivery. Educational project.</p><div><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">Twitter</a></div></div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
